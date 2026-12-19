@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Tolerance</title>
+<meta name="claude:search" content="A friendly one-tap timing game on a green engineering-paper background. A gauge needle sweeps across a rounded white dial and the player taps or presses space to stop it inside the green tolerance band; each passed part tightens the spec and speeds up the needle, and three misses end the run. Similar to stop-the-slider or perfect-timing casual games, with a live measurement readout and playful stamps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;600&family=Martian+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#eef5e4,#1e2a22);--grid:light-dark(#e0ecd2,#233129);--grid2:light-dark(#d0e2bc,#2a3a30);--ink:light-dark(#1f2a22,#eef3e8);--soft:light-dark(#5b6b5e,#a9b8ac);--card:light-dark(#ffffff,#f8f2e4);--cink:#1f2a22;--csoft:#5b6b5e;--chip:#eef5e4;--line:#bcd5a3;--acc:#ff7a1a;--ok:#2e9e4f;--miss:#e8604c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 "Outfit",sans-serif;overflow-x:clip;min-height:100vh;background:
+ linear-gradient(var(--grid2) 1.5px,transparent 1.5px) 0 0/100px 100px,
+ linear-gradient(90deg,var(--grid2) 1.5px,transparent 1.5px) 0 0/100px 100px,
+ linear-gradient(var(--grid) 1px,transparent 1px) 0 0/20px 20px,
+ linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/20px 20px,
+ var(--paper)}
+main{max-width:720px;margin:0 auto;padding:0 16px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.r{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:34px 0 18px;text-align:center}
+h1{font:700 clamp(44px,10vw,72px)/1 "Fredoka",sans-serif;margin:0;color:var(--acc)}
+header p{margin:10px auto 0;color:var(--soft);max-width:42ch}
+</style>
+<main>
+<header>
+<h1 class="r">In Tolerance</h1>
+<p class="r" style="animation-delay:.12s">Tap to stop the needle inside the green band. Each good part makes the band a little tighter.</p>
+</header>
+
+<style>
+.card{position:relative;background:var(--card);color:var(--cink);border-radius:28px;padding:20px 18px 26px;box-shadow:0 14px 34px #2e4a2a22;user-select:none;-webkit-user-select:none;touch-action:manipulation;cursor:pointer;animation-delay:.24s}
+.row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px}
+.chip{background:var(--chip);border-radius:16px;padding:8px 12px}
+.chip span{display:block;font-size:13px;color:var(--csoft)}
+.chip b{font:700 clamp(18px,4.5vw,24px)/1.2 "Martian Mono",monospace}
+.dial{position:relative;height:88px;margin:22px 0 12px;border-radius:999px;background:var(--chip);box-shadow:0 0 0 3px var(--line) inset;overflow:hidden}
+.ticks{position:absolute;left:0;right:0;bottom:0;height:22px;background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 5%)}
+.band{position:absolute;top:0;bottom:0;background:#2e9e4f33;border-left:3px solid var(--ok);border-right:3px solid var(--ok);border-radius:6px}
+.needle{position:absolute;top:10px;bottom:10px;width:8px;margin-left:-4px;background:var(--acc);border-radius:8px;box-shadow:0 3px 8px #ff7a1a66}
+.msg{min-height:30px;font-weight:600;font-size:19px;color:var(--csoft);text-align:center}
+.spec{text-align:center;margin-top:4px}
+.spec .chip{display:inline-block}
+.spec b{font-size:16px}
+.lives{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.lives i{width:30px;height:12px;border-radius:999px;background:var(--ok);transition:background .3s}
+.lives i.off{background:var(--line)}
+.stamp{position:absolute;left:50%;top:46%;font:700 clamp(36px,9vw,56px)/1 "Fredoka",sans-serif;padding:6px 18px;border:4px solid currentColor;border-radius:18px;background:var(--card);transform:translate(-50%,-50%) rotate(-8deg) scale(0);opacity:0;pointer-events:none}
+.stamp.go{animation:stamp .7s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes stamp{0%{transform:translate(-50%,-50%) rotate(-8deg) scale(.4);opacity:0}30%{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}80%{opacity:1}100%{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:0}}
+.pass{color:var(--ok)}.miss{color:var(--miss)}
+.wiggle{animation:wig .4s}
+@keyframes wig{25%{transform:rotate(-1deg)}75%{transform:rotate(1deg)}}
+.ctr{text-align:center}
+button{font:700 22px "Fredoka",sans-serif;background:var(--acc);color:#fff;border:0;border-radius:999px;padding:10px 32px;min-height:52px;margin-top:16px;cursor:pointer;box-shadow:0 5px 0 #c9560a;transition:transform .08s}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #c9560a}
+button:focus-visible{outline:3px solid var(--cink);outline-offset:4px}
+button[hidden]{display:none}
+</style>
+<section class="card r" id="box" aria-label="Game">
+<div class="row">
+<div class="chip"><span>Measured</span><b id="meas">10.000</b></div>
+<div class="chip"><span>Passed</span><b id="sc">0</b></div>
+<div class="chip"><span>Best</span><b id="bs">0</b></div>
+</div>
+<div class="dial" id="dial"><div class="band" id="band"></div><div class="ticks"></div><div class="needle" id="nd"></div></div>
+<div class="msg" id="msg">Tap anywhere on the card, or press space</div>
+<div class="spec"><div class="chip"><span>Spec (mm)</span><b id="spec">10.000 ± 0.500</b></div></div>
+<div class="lives" id="lv" aria-label="Tries left"></div>
+<div class="ctr"><button id="go">Start</button></div>
+<div class="stamp" id="stamp"></div>
+</section>
+
+<style>
+footer{padding:26px 0 30px;color:var(--soft);font-size:14px;text-align:center;animation-delay:.36s}
+</style>
+<footer class="r">A small game by Raisha Hussain</footer>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const nd=$('nd'),band=$('band'),msg=$('msg'),stamp=$('stamp'),box=$('box');
+const RANGE=3.333;
+let pos=0,dir=1,speed=0.5,width=0.3,center=0.5,score=0,lives=3,best=0,running=false,last=0,lock=false;
+const mm=p=>(10+(p-0.5)*RANGE).toFixed(3);
+
+function place(){
+  band.style.left=(center-width/2)*100+'%';band.style.width=width*100+'%';
+  $('spec').textContent=mm(center)+' ± '+(width/2*RANGE).toFixed(3);
+}
+function newPart(){
+  width=Math.max(0.04,0.3*Math.pow(0.88,score));
+  speed=Math.min(2.2,0.5+score*0.09);
+  center=width/2+0.05+Math.random()*(0.9-width);
+  place();
+}
+function start(){
+  score=0;lives=3;running=true;lock=false;$('go').hidden=true;
+  msg.textContent='Tap to measure';
+  newPart();upd();last=performance.now();requestAnimationFrame(loop);
+}
+function loop(t){
+  if(!running)return;
+  const dt=Math.min(0.05,(t-last)/1000);last=t;
+  if(!lock){pos+=dir*speed*dt;if(pos>1){pos=1;dir=-1}if(pos<0){pos=0;dir=1}}
+  nd.style.left=pos*100+'%';$('meas').textContent=mm(pos);
+  requestAnimationFrame(loop);
+}
+function fire(cls,txt){
+  stamp.className='stamp';void stamp.offsetWidth;
+  stamp.textContent=txt;stamp.className='stamp go '+cls;
+}
+function tap(){
+  if(!running){start();return}
+  if(lock)return;
+  lock=true;
+  const off=pos-center,ok=Math.abs(off)<=width/2;
+  if(ok){score++;const dead=Math.abs(off)<width*0.12;fire('pass',dead?'Nominal!':'Pass');msg.textContent=dead?'Right on target':'Nice, in spec'}
+  else{lives--;fire('miss','Oops');const dl=$('dial');dl.classList.remove('wiggle');void dl.offsetWidth;dl.classList.add('wiggle');msg.textContent='Just outside by '+(Math.abs(off)*RANGE-width/2*RANGE).toFixed(3)+' mm'}
+  upd();
+  setTimeout(()=>{if(lives<=0){over();return}lock=false;newPart()},700);
+}
+function over(){
+  running=false;best=Math.max(best,score);
+  window.claude?.hot?.snapshot(()=>({best}));
+  fire('pass',score+' parts!');
+  msg.textContent='Good run. Can you beat it?';
+  $('go').textContent='Play again';$('go').hidden=false;upd();
+}
+function upd(){
+  $('sc').textContent=score;$('bs').textContent=Math.max(best,score);
+  $('lv').innerHTML=[0,1,2].map(i=>'<i class="'+(i<lives?'':'off')+'"></i>').join('');
+}
+box.addEventListener('pointerdown',e=>{if(e.target.id==='go')return;tap()});
+$('go').addEventListener('click',start);
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(document.activeElement===$('go'))return;tap()}});
+const boot=d=>{best=(d&&d.best)|0;place();upd()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
