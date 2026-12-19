@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>In Tolerance</title>
-<meta name="claude:search" content="A friendly one-tap timing game on a green engineering-paper background. A gauge needle sweeps across a rounded white dial and the player taps or presses space to stop it inside the green tolerance band; each passed part tightens the spec and speeds up the needle, and three misses end the run. Similar to stop-the-slider or perfect-timing casual games, with a live measurement readout and playful stamps.">
+<meta name="description" content="A one-tap tolerance timing game with an engineering theme. Stop the needle inside the green band.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;600&family=Martian+Mono:wght@500;700&display=swap">
 <style>
@@ -130,7 +130,7 @@ function tap(){
 }
 function over(){
   running=false;best=Math.max(best,score);
-  window.claude?.hot?.snapshot(()=>({best}));
+  try{localStorage.setItem('inTolBest',best)}catch(e){}
   fire('pass',score+' parts!');
   msg.textContent='Good run. Can you beat it?';
   $('go').textContent='Play again';$('go').hidden=false;upd();
@@ -142,8 +142,8 @@ function upd(){
 box.addEventListener('pointerdown',e=>{if(e.target.id==='go')return;tap()});
 $('go').addEventListener('click',start);
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(document.activeElement===$('go'))return;tap()}});
-const boot=d=>{best=(d&&d.best)|0;place();upd()};
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+try{best=parseInt(localStorage.getItem('inTolBest'))||0}catch(e){}
+place();upd();
 }
 </script>
 </body>
